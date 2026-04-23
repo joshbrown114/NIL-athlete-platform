@@ -1,0 +1,98 @@
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+// -----------------------------------
+// NIL ATHLETE MONETIZATION PLATFORM
+// -----------------------------------
+// Focus: maximize athlete earnings
+// - Merch storefronts
+// - Subscriptions
+// - Brand deals
+// - Fan engagement revenue
+// -----------------------------------
+
+const athletesData = [
+  {
+    id: 1,
+    name: "Cardinal Guard",
+    sport: "Basketball",
+    merch: [{ name: "Elite Hoodie", price: 60 }],
+    subs: 9.99,
+  },
+  {
+    id: 2,
+    name: "Red Zone WR",
+    sport: "Football",
+    merch: [{ name: "Speed Tee", price: 35 }],
+    subs: 4.99,
+  },
+];
+
+export default function NILPlatform() {
+  const [athletes, setAthletes] = useState(athletesData);
+  const [selected, setSelected] = useState(null);
+  const [view, setView] = useState("home");
+
+  const [newItem, setNewItem] = useState({ name: "", price: "" });
+
+  const buy = (price) => {
+    const earnings = price * 0.85;
+    alert(`Purchase successful. Athlete earns $${earnings.toFixed(2)}`);
+  };
+
+  if (view === "home") {
+    return (
+      <div className="p-6 min-h-screen bg-gray-50">
+        <h1 className="text-4xl font-bold">NIL Athlete Monetization Hub</h1>
+        <p className="text-gray-600 mb-6">
+          Athletes build income through merch, subscriptions, and fan engagement.
+        </p>
+
+        <div className="grid md:grid-cols-2 gap-4">
+          {athletes.map((a) => (
+            <Card key={a.id} onClick={() => { setSelected(a); setView("profile"); }}>
+              <CardContent className="p-4">
+                <h2 className="text-xl font-bold">{a.name}</h2>
+                <p className="text-sm text-gray-500">{a.sport}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (view === "profile" && selected) {
+    return (
+      <div className="p-6">
+        <Button onClick={() => setView("home")}>Back</Button>
+
+        <h1 className="text-3xl font-bold mt-2">{selected.name}</h1>
+
+        <h2 className="text-xl font-semibold mt-4">Subscription</h2>
+        <p>${selected.subs}/month for exclusive content</p>
+
+        <Button className="mt-2">Subscribe</Button>
+
+        <h2 className="text-xl font-semibold mt-6">Merch</h2>
+
+        <div className="grid md:grid-cols-2 gap-4 mt-2">
+          {selected.merch.map((m, i) => (
+            <Card key={i}>
+              <CardContent className="p-4">
+                <h3 className="font-bold">{m.name}</h3>
+                <p>${m.price}</p>
+                <Button className="mt-2" onClick={() => buy(m.price)}>Buy</Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return null;
+}
+
